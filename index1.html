@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox — учебный проект</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f3f5f2;
+      color: #202820;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Задание 3: идеальное центрирование по двум осям */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .container {
+      width: min(100%, 1000px);
+      margin: 0 auto;
+    }
+
+    /* Задание 1: шапка со space-between, align-items и gap */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .logo {
+      color: #237a57;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #455149;
+      text-decoration: none;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .intro h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 6vw, 56px);
+    }
+
+    .intro p {
+      margin: 0;
+      color: #647068;
+      line-height: 1.6;
+    }
+
+    /* Задание 2: карточки переносятся на новую строку */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .card {
+      flex: 1 1 240px;
+      padding: 24px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 24px #1f38200d;
+    }
+
+    .card .number {
+      color: #237a57;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .card h2 {
+      margin: 18px 0 10px;
+      font-size: 21px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #647068;
+      line-height: 1.6;
+    }
+
+    .center-demo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 150px;
+      margin-top: 24px;
+      border-radius: 16px;
+      background: #dceee4;
+      text-align: center;
+    }
+
+    .center-demo div {
+      padding: 20px;
+    }
+
+    .center-demo strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #237a57;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: #647068;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 22px;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="container">
+      <header>
+        <div class="logo">Flex<span>Studio</span></div>
+
+        <nav>
+          <a href="#cards">Карточки</a>
+          <a href="#center">Центрирование</a>
+        </nav>
+      </header>
+
+      <section class="intro">
+        <h1>Знакомство с Flexbox</h1>
+        <p>Гибкая компоновка помогает выравнивать элементы и адаптировать страницу.</p>
+      </section>
+
+      <section class="cards" id="cards">
+        <article class="card">
+          <div class="number">01</div>
+          <h2>Гибкий ряд</h2>
+          <p>Карточки размещаются в ряд и переносятся, когда им не хватает места.</p>
+        </article>
+
+        <article class="card">
+          <div class="number">02</div>
+          <h2>Удобное выравнивание</h2>
+          <p>С помощью Flexbox можно управлять расположением элементов.</p>
+        </article>
+
+        <article class="card">
+          <div class="number">03</div>
+          <h2>Адаптивность</h2>
+          <p>Ширина карточек меняется, чтобы блоки выглядели аккуратно на разных экранах.</p>
+        </article>
+      </section>
+
+      <section class="center-demo" id="center">
+        <div>
+          <strong>Центрирование по двум осям</strong>
+          Этот блок выровнен по центру с помощью Flexbox.
+        </div>
+      </section>
+
+      <footer>Учебный проект · HTML и CSS Flexbox</footer>
+    </div>
+  </main>
+</body>
+</html>
